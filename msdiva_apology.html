@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Quicksand', sans-serif; background: #0a0010; color: #f0e6ff; min-height: 100vh; overflow-x: hidden; }
+  .page { display: none; min-height: 100vh; width: 100%; position: relative; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; }
+  .page.active { display: flex; }
+  .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; background: radial-gradient(ellipse at 20% 30%, #1a003a 0%, #0a0010 60%); }
+  .star { position: absolute; border-radius: 50%; background: white; animation: twinkle 3s infinite alternate; }
+  @keyframes twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+  .content { position: relative; z-index: 1; max-width: 560px; }
+  #p1 { background: linear-gradient(135deg, #0a0010 0%, #1a003a 50%, #0a0010 100%); }
+  .butterfly-big { font-size: 60px; animation: flutter 2s ease-in-out infinite; display: block; margin-bottom: 16px; }
+  @keyframes flutter { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+  .vampire-title { font-family: 'Playfair Display', serif; font-size: 42px; font-style: italic; color: #c084fc; margin-bottom: 8px; animation: glow 2s ease-in-out infinite alternate; }
+  @keyframes glow { from { text-shadow: 0 0 20px #a855f7; } to { text-shadow: 0 0 40px #a855f7, 0 0 80px #7c3aed, 0 0 120px #6d28d9; } }
+  .diva-tag { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #9333ea; margin-bottom: 32px; }
+  .sorry-card { background: rgba(139,92,246,0.08); border: 1px solid rgba(167,139,250,0.25); border-radius: 20px; padding: 28px 32px; margin-bottom: 28px; }
+  .sorry-text { font-size: 17px; line-height: 1.9; color: #e9d5ff; font-weight: 500; }
+  .sorry-text .highlight { color: #c084fc; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; }
+  .hearts { font-size: 28px; margin: 16px 0; animation: bounce 1s ease-in-out infinite alternate; display: block; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+  .next-btn { background: linear-gradient(135deg, #7c3aed, #a855f7); color: white; border: none; padding: 14px 40px; border-radius: 50px; font-family: 'Quicksand', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; letter-spacing: 1px; transition: all 0.3s; box-shadow: 0 0 20px rgba(168,85,247,0.4); }
+  .next-btn:hover { transform: scale(1.05); box-shadow: 0 0 35px rgba(168,85,247,0.7); }
+  #p2 { background: linear-gradient(135deg, #0a0010 0%, #1a0030 50%, #0a0010 100%); }
+  .question-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #c084fc; margin-bottom: 12px; animation: glow 2s ease-in-out infinite alternate; }
+  .question-sub { font-size: 15px; color: #a78bfa; margin-bottom: 36px; }
+  .choices { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .yes-btn { background: linear-gradient(135deg, #059669, #10b981); color: white; border: none; padding: 16px 48px; border-radius: 50px; font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px rgba(16,185,129,0.4); }
+  .yes-btn:hover { transform: scale(1.08); box-shadow: 0 0 35px rgba(16,185,129,0.7); }
+  .no-btn { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.4); padding: 16px 48px; border-radius: 50px; font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+  .no-btn:hover { background: rgba(239,68,68,0.25); transform: scale(1.08); }
+  .emoji-row { font-size: 36px; margin-bottom: 24px; }
+  #p3 { background: linear-gradient(135deg, #0a0010 0%, #200010 50%, #0a0010 100%); }
+  .knife-emoji { font-size: 70px; animation: shake 0.5s ease-in-out infinite; display: block; margin-bottom: 16px; }
+  @keyframes shake { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+  .drama-title { font-family: 'Playfair Display', serif; font-size: 34px; color: #f87171; margin-bottom: 16px; animation: redglow 1.5s ease-in-out infinite alternate; }
+  @keyframes redglow { from { text-shadow: 0 0 15px #ef4444; } to { text-shadow: 0 0 35px #ef4444, 0 0 70px #dc2626; } }
+  .drama-card { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2); border-radius: 20px; padding: 24px 28px; margin-bottom: 28px; }
+  .drama-text { font-size: 16px; line-height: 1.9; color: #fca5a5; font-weight: 500; }
+  .retry-btn { background: linear-gradient(135deg, #7c3aed, #a855f7); color: white; border: none; padding: 14px 36px; border-radius: 50px; font-family: 'Quicksand', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px rgba(168,85,247,0.4); }
+  .retry-btn:hover { transform: scale(1.05); }
+  #p4 { background: linear-gradient(135deg, #0a0010 0%, #001a0a 30%, #0a0010 70%, #001a1a 100%); }
+  .sparkle { font-size: 60px; animation: spin 3s linear infinite; display: block; margin-bottom: 16px; }
+  @keyframes spin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.2); } to { transform: rotate(360deg) scale(1); } }
+  .thanku-title { font-family: 'Playfair Display', serif; font-size: 40px; color: #6ee7b7; margin-bottom: 8px; animation: greenglow 2s ease-in-out infinite alternate; }
+  @keyframes greenglow { from { text-shadow: 0 0 20px #10b981; } to { text-shadow: 0 0 40px #10b981, 0 0 80px #059669; } }
+  .thanku-sub { font-size: 14px; letter-spacing: 3px; color: #34d399; margin-bottom: 28px; text-transform: uppercase; }
+  .thanku-card { background: rgba(16,185,129,0.07); border: 1px solid rgba(52,211,153,0.2); border-radius: 20px; padding: 28px 32px; margin-bottom: 24px; }
+  .thanku-text { font-size: 17px; line-height: 1.9; color: #a7f3d0; font-weight: 500; }
+  .thanku-text .hl { color: #6ee7b7; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; }
+  .confetti-row { font-size: 30px; margin: 12px 0; letter-spacing: 6px; animation: bounce 1.2s ease-in-out infinite alternate; display: block; }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div class="content">
+    <span class="butterfly-big">🦋</span>
+    <div class="vampire-title">My Dear Vampire</div>
+    <div class="diva-tag">✦ Ms. Diva ✦</div>
+    <div class="sorry-card">
+      <p class="sorry-text">
+        my <span class="highlight">dear dear vampire</span> 🖤<br><br>
+        I am so so sorry for not being there for you these days... for not talking to you, for not mixing words with you like we always do 😢<br><br>
+        You are my <span class="highlight">Ms. Diva</span> 🦋 and I miss you SO much. I know I messed up by going quiet and I hate that I did that to you...<br><br>
+        please just hear me out? 🥺
+      </p>
+    </div>
+    <span class="hearts">💜🖤💜</span>
+    <button class="next-btn" onclick="goTo('p2')">tap to continue →</button>
+  </div>
+</div>
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="content">
+    <div class="emoji-row">🥺😢💜</div>
+    <div class="question-title">Can you forgive me?</div>
+    <p class="question-sub">my heart is literally waiting for your answer bestie...</p>
+    <div class="sorry-card">
+      <p class="sorry-text">
+        I know I disappeared and I know that's not okay 💔<br>
+        But please know — you were always on my mind.<br><br>
+        <span class="highlight">Ms. Diva</span>, mujhe maaf kar do please 🙏🦋
+      </p>
+    </div>
+    <div class="choices">
+      <button class="yes-btn" onclick="goTo('p4')">Yes 💚</button>
+      <button class="no-btn" onclick="goTo('p3')">No 😤</button>
+    </div>
+  </div>
+</div>
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="content">
+    <span class="knife-emoji">🔪</span>
+    <div class="drama-title">Ms. Diva PLEASEEE</div>
+    <div class="drama-card">
+      <p class="drama-text">
+        okay so you chose NO?? 😭😭<br><br>
+        that's fine. THAT IS FINE. I will just stay here alone 😢<br><br>
+        <strong style="color:#f87171">mujee maaf kardo Ms. Divaaa</strong> 🔪🔪<br><br>
+        I am NOTHING without my vampire bestie 😩<br>
+        please rethink?? please?? 🥺🥺 I beg u!!
+      </p>
+    </div>
+    <button class="retry-btn" onclick="goTo('p2')">okay fine... let me reconsider 🥹</button>
+  </div>
+</div>
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="content">
+    <span class="sparkle">🌟</span>
+    <div class="thanku-title">Thank you!!</div>
+    <div class="thanku-sub">✦ my vampire said yes ✦</div>
+    <div class="thanku-card">
+      <p class="thanku-text">
+        YESSS!! 🎉 thank you thank you THANK YOU<br><br>
+        <span class="hl">My dear Ms. Diva</span> — you have NO idea how happy you just made me 🥹💚<br><br>
+        I promise I will never go quiet again. I will annoy you every single day. You cannot get rid of me now 😤🦋<br><br>
+        I love you so much my dear vampire bestie 🖤💜
+      </p>
+    </div>
+    <span class="confetti-row">🦋🖤💜🦋🖤💜</span>
+  </div>
+</div>
+<script>
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s;opacity:${Math.random()*.7+.3}`;
+    starsEl.appendChild(s);
+  }
+  function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
